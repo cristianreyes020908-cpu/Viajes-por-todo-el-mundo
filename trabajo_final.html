@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Zona Turística Premium</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --accent:#ff4757;
+    --glass:rgba(15,15,15,0.92);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+    color:white;
+    background:#111;
+}
+
+/* ================= FONDO ================= */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.65),
+        rgba(0,0,0,0.8)
+    ),
+    url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80');
+
+    background-size:cover;
+    background-position:center;
+    z-index:-1;
+}
+
+/* ================= BOTÓN MENÚ ================= */
+
+.box-trigger{
+    position:fixed;
+    top:25px;
+    right:25px;
+    width:65px;
+    height:65px;
+    background:var(--accent);
+    border-radius:15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    z-index:1000;
+    transition:0.4s;
+    box-shadow:0 10px 30px rgba(255,71,87,0.5);
+}
+
+.box-trigger:hover{
+    transform:scale(1.1);
+}
+
+.menu-icon{
+    width:32px;
+    height:4px;
+    background:white;
+    position:relative;
+}
+
+.menu-icon::before,
+.menu-icon::after{
+    content:"";
+    position:absolute;
+    width:32px;
+    height:4px;
+    background:white;
+    left:0;
+}
+
+.menu-icon::before{
+    top:-10px;
+}
+
+.menu-icon::after{
+    top:10px;
+}
+
+/* ================= MENÚ ================= */
+
+.menu-overlay{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:420px;
+    height:100%;
+    background:var(--glass);
+    backdrop-filter:blur(20px);
+    z-index:999;
+    transition:.7s cubic-bezier(.77,0,.18,1);
+    overflow-y:auto;
+    padding:35px;
+}
+
+.menu-overlay.active{
+    right:0;
+}
+
+.menu-header{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.menu-logo{
+    width:90px;
+    border-radius:50%;
+    border:3px solid var(--accent);
+    margin-bottom:15px;
+    animation:rotateLogo 8s linear infinite;
+}
+
+@keyframes rotateLogo{
+
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+.section-title{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:15px;
+    background:rgba(255,255,255,0.08);
+    color:white;
+    font-size:1rem;
+    font-weight:700;
+    cursor:pointer;
+    margin-bottom:15px;
+    transition:0.4s;
+}
+
+.section-title:hover{
+    background:var(--accent);
+    transform:translateX(5px);
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:0 8%;
+}
+
+#animatedText{
+    font-size:5rem;
+    line-height:1.1;
+    font-weight:800;
+    border-right:4px solid var(--accent);
+    width:fit-content;
+    animation:cursorBlink .7s infinite;
+}
+
+.accent{
+    color:var(--accent);
+}
+
+.hero p{
+    margin-top:25px;
+    max-width:650px;
+    line-height:1.8;
+    color:#dfe4ea;
+    font-size:1.1rem;
+}
+
+/* ================= SECCIONES ================= */
+
+.destination-page{
+    min-height:100vh;
+    padding:120px 8%;
+    display:none;
+    animation:fadePage 1s ease;
+}
+
+.destination-page.active{
+    display:block;
+}
+
+.destination-page img{
+    width:100%;
+    max-height:500px;
+    object-fit:cover;
+    border-radius:25px;
+    margin-bottom:35px;
+}
+
+.destination-page h1{
+    font-size:4rem;
+    margin-bottom:20px;
+    color:var(--accent);
+}
+
+.destination-page p{
+    line-height:2;
+    color:#dfe4ea;
+    margin-bottom:30px;
+    font-size:1.1rem;
+}
+
+/* ================= TARJETAS ================= */
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.info-card{
+    background:rgba(255,255,255,0.07);
+    padding:25px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    transition:0.5s;
+}
+
+.info-card:hover{
+    transform:translateY(-10px);
+    background:rgba(255,255,255,0.12);
+}
+
+.info-card h3{
+    margin-bottom:15px;
+    color:var(--accent);
+}
+
+/* ================= ANIMACIONES ================= */
+
+@keyframes fadePage{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes cursorBlink{
+
+    50%{
+        border-color:transparent;
+    }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+    .menu-overlay{
+        width:100%;
+    }
+
+    #animatedText{
+        font-size:2.8rem;
+    }
+
+    .destination-page h1{
+        font-size:2.5rem;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BOTÓN -->
+
+<div class="box-trigger" onclick="toggleMenu()">
+    <div class="menu-icon"></div>
+</div>
+
+<!-- ================= MENÚ ================= -->
+
+<nav class="menu-overlay" id="navMenu">
+
+    <div class="menu-header">
+
+        <img 
+        src="https://cdn-icons-png.flaticon.com/512/201/201623.png"
+        class="menu-logo">
+
+        <h2>GUÍA TURÍSTICA</h2>
+
+    </div>
+
+    <button class="section-title" onclick="showPage('cancun')">
+        Cancún 
+    </button>
+
+    <button class="section-title" onclick="showPage('dubai')">
+        Dubái 
+    </button>
+
+    <button class="section-title" onclick="showPage('paris')">
+        París 
+    </button>
+
+    <button class="section-title" onclick="showPage('aventuras')">
+        Aventuras 
+    </button>
+
+    <button class="section-title" onclick="showPage('hoteles')">
+        Hoteles 
+    </button>
+
+    <button class="section-title" onclick="showPage('contacto')">
+        Contacto 
+    </button>
+
+</nav>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <div>
+
+        <h1 id="animatedText"></h1>
+
+        <p>
+            Descubre los destinos más increíbles del mundo,
+            hoteles premium y aventuras inolvidables.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ================= CANCÚN ================= -->
+
+<section class="destination-page" id="cancun">
+
+    <img src="https://images.unsplash.com/photo-1510097467424-192d713fd8b2?auto=format&fit=crop&w=1400&q=80">
+
+    <h1>Cancún</h1>
+
+    <p>
+    Cancún es el destino turístico líder de América Latina, 
+    reconocido mundialmente por sus 22 kilómetros de playas de arena blanca, 
+    su icónico mar turquesa y una conectividad aérea excepcional que lo consolida 
+    como una de las opciones más accesibles para viajar en 2026. Ubicada en el 
+    estado de Quintana Roo, en la península de Yucatán, la ciudad combina una 
+    infraestructura hotelera de primer nivel con un acceso privilegiado al mundo maya
+    </p>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+            <h3> Playas</h3>
+            <p>Imagina caminar descalzo al mediodía 
+            sobre una arena blanca y fina que nunca quema 
+            tus pies.</p>
+        </div>
+
+        <div class="info-card">
+            <h3> Vida nocturna</h3>
+            <p>"Cancún de noche Una experiencia vibrante que fusiona espectáculos de nivel mundial, playas que bailan bajo las estrellas y el auténtico ritmo latino del Caribe..</p>
+        </div>
+
+        <div class="info-card">
+            <h3> Resorts</h3>
+            <p>Hoteles 5 estrellas frente al mar.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= DUBÁI ================= -->
+
+<section class="destination-page" id="dubai">
+
+    <img src="https://digital.ihg.com/is/image/ihg/voco-dubai-10336494449-1x1">
+
+    <h1>Dubái</h1>
+
+    <p>
+        Una ciudad futurista llena de lujo,
+        rascacielos y experiencias extremas.
+    </p>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+            <h3> Burj Khalifa</h3>
+            <p>El edificio más alto del mundo.</p>
+        </div>
+
+        <div class="info-card">
+            <h3> Safari</h3>
+            <p>Aventuras increíbles por el desierto.</p>
+        </div>
+
+        <div class="info-card">
+            <h3> Dubai Mall</h3>
+            <p>Uno de los centros comerciales más grandes.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= PARÍS ================= -->
+
+<section class="destination-page" id="paris">
+
+    <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=1400&q=80">
+
+    <h1>París</h1>
+
+    <p>
+        París es la ciudad del amor,
+        famosa por su arte y gastronomía.
+    </p>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+            <h3> Torre Eiffel</h3>
+            <p>El símbolo más famoso de Francia.</p>
+        </div>
+
+        <div class="info-card">
+            <h3> Louvre</h3>
+            <p>Museo histórico con obras famosas.</p>
+        </div>
+
+        <div class="info-card">
+            <h3> Gastronomía</h3>
+            <p>Comida francesa reconocida mundialmente.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= AVENTURAS ================= -->
+
+<section class="destination-page" id="aventuras">
+
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80">
+
+    <h1>Aventuras</h1>
+
+    <p>
+        Vive experiencias extremas alrededor del mundo.
+    </p>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+            <h3> Paracaidismo</h3>
+            <p>Saltos extremos con vistas increíbles.</p>
+        </div>
+
+        <div class="info-card">
+            <h3> Escalada</h3>
+            <p>Montañas y rutas impresionantes.</p>
+        </div>
+
+        <div class="info-card">
+            <h3> Buceo</h3>
+            <p>Explora arrecifes y océanos.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= HOTELES ================= -->
+
+<section class="destination-page" id="hoteles">
+
+    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=80">
+
+    <h1>Hoteles Premium</h1>
+
+    <p>
+        Descubre hoteles exclusivos y resorts de lujo.
+    </p>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+            <h3> Luxury Resort</h3>
+            <p>Hotel frente al mar con spa premium.</p>
+        </div>
+
+        <div class="info-card">
+            <h3> Mountain Hotel</h3>
+            <p>Vistas increíbles a montañas nevadas.</p>
+        </div>
+
+        <div class="info-card">
+            <h3> Urban Boutique</h3>
+            <p>Diseño moderno y elegante.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= CONTACTO ================= -->
+
+<section class="destination-page" id="contacto">
+
+    <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1400&q=80">
+
+    <h1>Contacto</h1>
+
+    <p>
+        Ponte en contacto con nuestro equipo.
+    </p>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+            <h3> Teléfono</h3>
+            <p>+34 900 123 456</p>
+        </div>
+
+        <div class="info-card">
+            <h3> Correo</h3>
+            <p>turismo@premiumtravel.com</p>
+        </div>
+
+        <div class="info-card">
+            <h3> Dirección</h3>
+            <p>Avenida Turismo Internacional 2026</p>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+/* ================= MENÚ ================= */
+
+function toggleMenu(){
+
+    document
+    .getElementById("navMenu")
+    .classList.toggle("active");
+}
+
+/* ================= MOSTRAR SECCIONES ================= */
+
+function showPage(id){
+
+    document
+    .querySelectorAll(".destination-page")
+    .forEach(page=>{
+        page.classList.remove("active");
+    });
+
+    document
+    .getElementById(id)
+    .classList.add("active");
+
+    document
+    .getElementById(id)
+    .scrollIntoView({
+        behavior:"smooth"
+    });
+
+    document
+    .getElementById("navMenu")
+    .classList.remove("active");
+}
+
+/* ================= TEXTO ANIMADO ================= */
+
+const texto = [
+{ text:"DESCUBRE", accent:false },
+{ text:"EL MUNDO", accent:true },
+{ text:"SIN LÍMITES", accent:false }
+];
+
+const elemento =
+document.getElementById("animatedText");
+
+let linea = 0;
+let letra = 0;
+
+function escribirTexto(){
+
+    if(linea < texto.length){
+
+        const actual = texto[linea];
+
+        if(letra < actual.text.length){
+
+            const span = actual.accent
+            ? `<span class="accent">${actual.text[letra]}</span>`
+            : actual.text[letra];
+
+            elemento.innerHTML += span;
+
+            letra++;
+
+            setTimeout(escribirTexto,80);
+
+        }else{
+
+            elemento.innerHTML += "<br>";
+
+            linea++;
+            letra = 0;
+
+            setTimeout(escribirTexto,300);
+        }
+    }
+}
+
+escribirTexto();
+
+</script>
+
+</body>
+</html>
